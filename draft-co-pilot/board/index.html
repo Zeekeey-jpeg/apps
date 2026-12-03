@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draft Co-Pilot: open a shared board</title>
+<style>body{margin:0;background:#0E1420;color:#F4F6FA;font:16px/1.5 -apple-system,system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px}
+a.btn{display:inline-block;background:#2F7BFF;color:#fff;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:600}p{color:#B8C2D6}</style></head>
+<body><main><h1>Open this draft board</h1><p>A friend shared their draft board with you. Open it in Draft Co-Pilot to draft by their rankings and rules.</p>
+<p><a class="btn" id="open" href="#">Open in Draft Co-Pilot</a></p>
+<p><small>Don't have the app yet? It is coming to the App Store. The board stays inside this link; nothing is stored on a server.</small></p></main>
+<script>
+(function(){var c=(location.hash||'').replace(/^#/,'')||new URLSearchParams(location.search).get('c')||'';
+c=c.replace(/[^A-Za-z0-9_\-.~]/g,'');var a=document.getElementById('open');
+if(c){a.href='draftcopilot://board/'+c;}else{a.removeAttribute('href');a.textContent='No board in this link';}})();
+</script></body></html>
