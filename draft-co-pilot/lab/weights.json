@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "version": "v0",
+  "generated": "2026-12-03T05:54:56.218Z",
+  "season_trained_through": 2024,
+  "note": "v0: 3 seasons (2022-2024), approximated past projections, simulated ADP room. Evidence shown so the app never overstates.",
+  "sources": [
+    {
+      "name": "nflverse",
+      "license": "CC-BY-4.0",
+      "url": "https://github.com/nflverse/nflverse-data"
+    },
+    {
+      "name": "Fantasy Football Calculator ADP",
+      "url": "https://fantasyfootballcalculator.com/adp"
+    }
+  ],
+  "engine": {
+    "adp_blend": {
+      "1qb": 0.8,
+      "superflex": 0.5
+    },
+    "app_default_blend": 0.5,
+    "evidence": {
+      "1qb": {
+        "delta_pts_vs_adp": 65.2,
+        "ci95": [
+          57.7,
+          72.7
+        ],
+        "weekly_win_pct": 55.1,
+        "delta_val_2024": 74.2,
+        "n": 2160,
+        "verdict": "better"
+      },
+      "superflex": {
+        "delta_pts_vs_adp": 9.2,
+        "ci95": [
+          -0.2,
+          18.5
+        ],
+        "weekly_win_pct": 53.1,
+        "delta_val_2024": 29.8,
+        "n": 2160,
+        "verdict": "not significant"
+      }
+    }
+  },
+  "profiles": {
+    "zero_rb": {
+      "label": "Zero RB",
+      "rule": {
+        "avoid_pos_through_round": {
+          "RB": {
+            "1qb": 4,
+            "superflex": 4
+          }
+        }
+      },
+      "evidence": {
+        "1qb": {
+          "delta_pts_vs_adp": -7.1,
+          "ci95": [
+            -12.5,
+            -1.7
+          ],
+          "weekly_win_pct": 50,
+          "delta_val_2024": -53,
+          "n": 2160,
+          "verdict": "worse"
+        },
+        "superflex": {
+          "delta_pts_vs_adp": -19,
+          "ci95": [
+            -24.5,
+            -13.4
+          ],
+          "weekly_win_pct": 50.5,
+          "delta_val_2024": -35.1,
+          "n": 2160,
+          "verdict": "worse"
+        }
+      }
+    },
+    "robust_rb": {
+      "label": "Robust RB",
+      "rule": {
+        "force_pos_rounds": {
+          "RB": [
+            1,
+            4
+          ]
+        }
+      },
+      "evidence": {
+        "1qb": {
+          "delta_pts_vs_adp": -58,
+          "ci95": [
+            -64.7,
+            -51.2
+          ],
+          "weekly_win_pct": 46.2,
+          "delta_val_2024": 20.6,
+          "n": 2160,
+          "verdict": "worse"
+        },
+        "superflex": {
+          "delta_pts_vs_adp": -31.9,
+          "ci95": [
+            -39.2,
+            -24.6
+          ],
+          "weekly_win_pct": 49.8,
+          "delta_val_2024": -0.5,
+          "n": 2160,
+          "verdict": "worse"
+        }
+      }
+    },
+    "hero_rb": {
+      "label": "Hero RB",
+      "rule": {
+        "force_pos_rounds": {
+          "RB": [
+            1,
+            1
+          ]
+        },
+        "avoid_pos_through_round": {
+          "RB": {
+            "1qb": 5,
+            "superflex": 5
+          }
+        }
+      },
+      "evidence": {
+        "1qb": {
+          "delta_pts_vs_adp": 0.5,
+          "ci95": [
+            -5.2,
+            6.2
+          ],
+          "weekly_win_pct": 49.7,
+          "delta_val_2024": -28.1,
+          "n": 2160,
+          "verdict": "not significant"
+        },
+        "superflex": {
+          "delta_pts_vs_adp": -17.4,
+          "ci95": [
+            -24.9,
+            -9.9
+          ],
+          "weekly_win_pct": 50.2,
+          "delta_val_2024": -83.6,
+          "n": 2160,
+          "verdict": "worse"
+        }
+      }
+    },
+    "late_qb": {
+      "label": "Late-round QB",
+      "rule": {
+        "avoid_pos_before_round": {
+          "QB": {
+            "1qb": 6,
+            "superflex": 8
+          }
+        }
+      },
+      "evidence": {
+        "1qb": {
+          "delta_pts_vs_adp": -15.9,
+          "ci95": [
+            -19.2,
+            -12.7
+          ],
+          "weekly_win_pct": 49,
+          "delta_val_2024": -12,
+          "n": 2160,
+          "verdict": "worse"
+        },
+        "superflex": {
+          "delta_pts_vs_adp": 17.9,
+          "ci95": [
+            11,
+            24.7
+          ],
+          "weekly_win_pct": 53.5,
+          "delta_val_2024": 21.3,
+          "n": 2160,
+          "verdict": "better"
+        }
+      }
+    },
+    "elite_te": {
+      "label": "Elite TE",
+      "untested": true
+    },
+    "upside": {
+      "label": "Upside",
+      "untested": true
+    },
+    "safe_floor": {
+      "label": "Safe floor",
+      "untested": true
+    },
+    "stack_qb": {
+      "label": "Stack your QB",
+      "untested": true
+    }
+  },
+  "min_app_version": "1.0.0"
+}
